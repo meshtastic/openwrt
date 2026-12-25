@@ -1,0 +1,16 @@
+{
+  "name": "OpenWrt 23.05",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "args": {
+      // Last 23.05 release, as in CI. The 23.05 branch SDK is no longer published.
+      "ARCH": "${localEnv:OPENWRT_ARCH:x86_64}-23.05.6"
+    }
+  },
+  "remoteUser": "buildbot",
+  // Mount the repository at /feed, like openwrt/gh-action-sdk does.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/feed,type=bind",
+  "workspaceFolder": "/feed",
+  "onCreateCommand": "bash .devcontainer/setup.sh"
+}
