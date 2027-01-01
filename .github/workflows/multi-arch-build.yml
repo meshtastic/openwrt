@@ -107,10 +107,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: (SNAPSHOT) Build APK packages ${{ matrix.arch }}
+      - name: 🧪 Build SNAPSHOT packages ${{ matrix.arch }}
         if: github.ref_name == 'main'
-        # https://github.com/openwrt/gh-action-sdk/pull/73
-        uses: daxcore/gh-action-sdk@f288fa09764f77fbf0c39de654145d0eaedf4038
+        uses: openwrt/gh-action-sdk@v11
         env:
           ARCH: "${{ matrix.arch }}-${{ github.ref_name }}"
           FEEDNAME: meshtastic
@@ -118,9 +117,8 @@ jobs:
           INDEX: 1
           # Enable verbose output when debug mode is active
           V: ${{ runner.debug == '1' && 's' || '' }}
-          FILE_HOST: https://mirror.berlin.freifunk.net/downloads.openwrt.org
 
-      - name: (Stable) Build APK packages ${{ matrix.arch }}
+      - name: ⛰️ Build APK packages ${{ matrix.arch }}
         if: github.ref_name == 'openwrt-25.12'
         uses: openwrt/gh-action-sdk@v11
         env:
@@ -131,8 +129,8 @@ jobs:
           # Enable verbose output when debug mode is active
           V: ${{ runner.debug == '1' && 's' || '' }}
 
-      - name: (Backports) Build IPK packages ${{ matrix.arch }}
-        if: github.ref_name == 'openwrt-24.10' || github.ref_name == 'openwrt-23.05' || github.ref_name == 'openwrt-22.03'
+      - name: 👴 Build IPK packages ${{ matrix.arch }}
+        if: contains(fromJSON('["openwrt-24.10", "openwrt-23.05", "openwrt-22.03"]'), github.ref_name)
         uses: openwrt/gh-action-sdk@v11
         env:
           # For 23.05 branch: Override ARCH to use the last supported release, 23.05.6

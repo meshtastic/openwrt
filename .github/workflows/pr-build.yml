@@ -9,4 +9,4 @@ on:
 jobs:
   build:
     name: Test Build
-    uses: vidplace7/openwrt-actions-shared-workflows/.github/workflows/multi-arch-test-build.yml@hack-use-daxcore
+    uses: openwrt/actions-shared-workflows/.github/workflows/multi-arch-test-build.yml@main
