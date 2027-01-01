@@ -3,9 +3,10 @@ name: PR Build
 on:
   pull_request:
     paths:
+      - .github/workflows/pr-build.yml
       - '**/Makefile'
 
 jobs:
   build:
     name: Test Build
-    uses: openwrt/actions-shared-workflows/.github/workflows/multi-arch-test-build.yml@main
+    uses: vidplace7/openwrt-actions-shared-workflows/.github/workflows/multi-arch-test-build.yml@hack-use-daxcore

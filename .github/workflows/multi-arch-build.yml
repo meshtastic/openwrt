@@ -107,8 +107,21 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Build APK packages ${{ matrix.arch }}
-        if: github.ref_name == 'main' || github.ref_name == 'openwrt-25.12'
+      - name: (SNAPSHOT) Build APK packages ${{ matrix.arch }}
+        if: github.ref_name == 'main'
+        # https://github.com/openwrt/gh-action-sdk/pull/73
+        uses: daxcore/gh-action-sdk@f288fa09764f77fbf0c39de654145d0eaedf4038
+        env:
+          ARCH: "${{ matrix.arch }}-${{ github.ref_name }}"
+          FEEDNAME: meshtastic
+          PRIVATE_KEY: "${{ secrets.WRT_APK_KEY }}"
+          INDEX: 1
+          # Enable verbose output when debug mode is active
+          V: ${{ runner.debug == '1' && 's' || '' }}
+          FILE_HOST: https://mirror.berlin.freifunk.net/downloads.openwrt.org
+
+      - name: (Stable) Build APK packages ${{ matrix.arch }}
+        if: github.ref_name == 'openwrt-25.12'
         uses: openwrt/gh-action-sdk@v11
         env:
           ARCH: "${{ matrix.arch }}-${{ github.ref_name }}"
@@ -118,7 +131,7 @@ jobs:
           # Enable verbose output when debug mode is active
           V: ${{ runner.debug == '1' && 's' || '' }}
 
-      - name: Build IPK packages ${{ matrix.arch }}
+      - name: (Backports) Build IPK packages ${{ matrix.arch }}
         if: github.ref_name == 'openwrt-24.10' || github.ref_name == 'openwrt-23.05' || github.ref_name == 'openwrt-22.03'
         uses: openwrt/gh-action-sdk@v11
         env:
