@@ -1,0 +1,21 @@
+{
+  "name": "OpenWrt SNAPSHOT (main)",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "args": {
+      "ARCH": "${localEnv:OPENWRT_ARCH:x86_64}-main"
+    }
+  },
+  "remoteUser": "buildbot",
+  // Mount the repository at /feed, like openwrt/gh-action-sdk does.
+  "workspaceMount": "source=${localWorkspaceFolder},target=/feed,type=bind",
+  "workspaceFolder": "/feed",
+  // Download the SDK from a mirror, as OpenWrt's CDN is currently very slow.
+  // This mirror only has snapshots for main, not for the release branches.
+  // Remove once the CDN works properly again.
+  "remoteEnv": {
+    "FILE_HOST": "https://mirror.berlin.freifunk.net/downloads.openwrt.org"
+  },
+  "onCreateCommand": "bash .devcontainer/setup.sh"
+}
