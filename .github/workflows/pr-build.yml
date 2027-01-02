@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/pr-build.yml
       - '**/Makefile'
+      - '**/test.sh'
 
 jobs:
   build:
